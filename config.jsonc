@@ -1,0 +1,101 @@
+[
+    {
+        // ===================================
+        // === Type：Tableの設定 
+        // ===================================
+        // Config名（出力シート名にも使用）
+        "Name": "勤務実績",
+        // 抽出タイプ：表データ
+        "Type": "Table",
+        // シート名の正規表現パターン
+        "SheetNamePattern": ".*",
+        // シート内で探索するキーワード
+        "Keyword": "勤務実績",
+        // 検索オプション
+        "Options": {
+            // false: 部分一致 / true: 完全一致
+            "ExactMatch": false,
+            // true: 複数ヒットした場合もすべて処理
+            "ReturnAllMatches": true
+        },
+        // 表の検出設定
+        "TableDetection": {
+            // 表データの主要列（空行検出の基準）
+            "PrimaryColumnIndex": 1,
+            // 取得対象の列数
+            "ColumnCount": 3,
+            // キーワードセルから表の開始位置までの相対オフセット
+            "StartOffset": {
+                "Row": 1, // 1行下
+                "Column": 1 // 1列右
+            }
+        },
+        // 出力する表データの列名
+        "HeaderColumns": [
+            "日付",
+            "区分",
+            "sdsjkaldjsal"
+        ],
+        // キーワードセルからの相対セル（付加情報）
+        // "RelativeCells": [
+        //     {
+        //         "Name": "年度",
+        //         "Offset": {
+        //             "Row": 0, // 同じ行
+        //             "Column": 0 // 同じ列
+        //         }
+        //     },
+        //     {
+        //         "Name": "部署",
+        //         "Offset": {
+        //             "Row": 2, // 2行下
+        //             "Column": 3 // 3列右
+        //         }
+        //     }
+        // ]
+    },
+    {
+        // ===================================
+        // === Type：FramedBlockの設定 
+        // ===================================
+        // Config名（出力シート名にも使用）
+        "Name": "評価欄",
+        // 抽出タイプ：罫線囲みブロック
+        "Type": "FramedBlock",
+        // シート名の正規表現パターン
+        "SheetNamePattern": ".*",
+        // シート内で探索するキーワード
+        "Keyword": "評価欄",
+        // 検索オプション
+        "Options": {
+            // false: 部分一致 / true: 完全一致
+            "ExactMatch": false,
+            // true: 複数ヒットした場合もすべて処理
+            "ReturnAllMatches": true
+        },
+        // キーワードセルから枠線ブロックまでの相対位置
+        "FrameOffset": {
+            "Row": 1, // 1行下
+            "Column": 0 // 同じ列
+        },
+        // 出力シートの列ヘッダー（FramedBlockは1列固定）
+        "HeaderColumn": "評価内容",
+        // キーワードセルからの相対セル（付加情報）
+        "RelativeCells": [
+            {
+                "Name": "年月",
+                "Offset": {
+                    "Row": -1, // 1行上
+                    "Column": 0 // 同じ列
+                }
+            },
+            {
+                "Name": "部署",
+                "Offset": {
+                    "Row": 0, // 同じ行
+                    "Column": 1 // 1列右
+                }
+            }
+        ]
+    }
+]
